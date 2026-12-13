@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Explorer</title>
+</head>
+<body>
+  <h1>Budget Explorer</h1> <!--main title-->
+  <button onclick="getGreeting">Trykk for å se meldingen!</button>
+  <p id="message"></p>
+
+  <script>
+    async function getGreeting() {
+      const svar = await fetch ("/api/greet")    //ask backend for 
+      const data = await svar.json();
+    }
+  </script>
+</body>
+</html>
