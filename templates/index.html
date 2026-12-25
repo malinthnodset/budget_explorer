@@ -5,16 +5,10 @@
   <title>Budget Explorer</title>   <!--title shown in browser-->
 </head>
 <body>
-  <h1>Budget Explorer</h1>   <!--main title-->
-  <button onclick="getGreeting()">Trykk for å se meldingen!</button>   <!--clickable button that runs getGreeting when pressed-->
-  <p id="message"></p>   <!--empty placeholder to display the message-->
-
+  
+    
   <script>
-    async function getGreeting() {
-      const svar = await fetch ("/api/greet")   //sends request to backend, waits for an answer, and saves the answer in the "svar"-variable
-      const data = await svar.json();   //reads the JSON text in "svar" and parses it into a JS object, then saves it in the variable "data"
-      document.getElementById("message").textContent = data.greet;   //replaces the placeholder with the id "message" with the content 
-    }
+    
   </script>
 </body>
 </html>

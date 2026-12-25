@@ -7,10 +7,6 @@ app = Flask(__name__)   #creates the app itself and tells Flask where the file i
 def home():   #defines a function home that serves the page when the "/" address is visited
     return render_template("index.html")   #serves the HTML page from the templates folder
 
-@app.route("/api/greet")   #decorator that connects the address to the function under it
-def get_greet():   #defines a function get_greet that runs whenever the route (@app.route) is in use
-    return jsonify({"greet": "Hei fra backend!"})   #creates a Python dict, wraps it in JSON to send to frontend
-
 @app.route("/api/data")   #decorator that connects the address to the function under it
 def get_data():   #defines a function get_data that runs whenever the route (@app.route) is in use
     df = pd.read_csv("data.csv")   #reads the cvs-file using pandas
