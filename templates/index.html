@@ -5,10 +5,22 @@
   <title>Budget Explorer</title>   <!--title shown in browser-->
 </head>
 <body>
-  
-    
+  <button onclick="getData()">Vis budsjett</button>   <!--button that runs the function when pressed-->
+  <div id="budget"></div>   <!--empty container where the budget-rows will be displayed-->
+
   <script>
+    async function getData(){   //
+      const svar = await fetch("/api/data");   //asks backend and waits for an answer
+      const data = await svar.json();   //unpacks the JSON into a JS-list of rows
+
+      const container = document.getElementById("budget");   //finds the div where the rows will be placed
     
+      data.forEach(rad => {   //loops through list, repeat for every row 
+        const p = document.createElement("p");   //creates a new paragraph element
+        p.textContent = rad.dato + " - " + rad.kategori + " - " + rad.beløp + " kr";   //shows the row's fields
+        container.appendChild(p);   //add the paragraph into the container, below previous content
+    });
+    }
   </script>
 </body>
 </html>
