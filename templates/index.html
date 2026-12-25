@@ -5,15 +5,21 @@
   <title>Budget Explorer</title>   <!--title shown in browser-->
 </head>
 <body>
-  <h1>Budget Explorer</h1>   <!--main title-->
-  <button onclick="getGreeting()">Trykk for å se meldingen!</button>   <!--clickable button that runs getGreeting when pressed-->
-  <p id="message"></p>   <!--empty placeholder to display the message-->
+  <button onclick="getData()">Vis budsjett</button>   <!--button that runs the function when pressed-->
+  <div id="budget"></div>   <!--empty container where the budget-rows will be displayed-->
 
   <script>
-    async function getGreeting() {
-      const svar = await fetch ("/api/greet")   //sends request to backend, waits for an answer, and saves the answer in the "svar"-variable
-      const data = await svar.json();   //reads the JSON text in "svar" and parses it into a JS object, then saves it in the variable "data"
-      document.getElementById("message").textContent = data.greet;   //replaces the placeholder with the id "message" with the content 
+    async function getData(){   //
+      const svar = await fetch("/api/data");   //asks backend and waits for an answer
+      const data = await svar.json();   //unpacks the JSON into a JS-list of rows
+
+      const container = document.getElementById("budget");   //finds the div where the rows will be placed
+    
+      data.forEach(rad => {   //loops through list, repeat for every row 
+        const p = document.createElement("p");   //creates a new paragraph element
+        p.textContent = rad.dato + " - " + rad.kategori + " - " + rad.beløp + " kr";   //shows the row's fields
+        container.appendChild(p);   //add the paragraph into the container, below previous content
+    });
     }
   </script>
 </body>
